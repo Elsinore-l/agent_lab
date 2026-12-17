@@ -1,0 +1,83 @@
+# ============================================================
+# 智能实验室预约系统 · Git 忽略规则
+# 说明：以下内容为本地环境、密钥与可自动生成的产物，不应提交到 GitHub
+# ============================================================
+
+# ---------- 1. 环境变量与密钥（切勿上传） ----------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ---------- 2. Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---------- 3. Node.js / 前端 ----------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+*.tsbuildinfo
+
+# ---------- 4. 运行时数据（由程序运行时生成，不随代码提交） ----------
+# 后台上传目录：头像、实验室封面、设备图片等运行时文件
+backend/uploads/
+# Chroma 向量库持久化数据（集合为空时会由 backend/data/kb/*.md 自动重建）
+backend/data/chroma/
+# 本地 SQLite / 数据库文件
+*.sqlite3
+*.db
+
+# ---------- 5. 文档构建产物与临时文件 ----------
+# 文档工具依赖与页面渲染缓存（可通过 npm install / 脚本重新生成）
+output/build-tools/node_modules/
+output/build-tools/pdf-pages/
+output/build-tools/pdf-page2.png
+output/build-tools/pdfpage.png
+output/build-tools/test-diagram*.png
+# 前端构建产物
+output/test-artifacts/frontend-dist/
+# 由 docx 导出的 PDF（如需一并发布，可删除下面两行）
+/output/*.pdf
+output/build-tools/*.pdf
+# Word / Office 临时锁文件
+~$*
+# 通用临时与备份文件
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# ---------- 6. 日志 ----------
+*.log
+logs/
+
+# ---------- 7. IDE 与操作系统 ----------
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
